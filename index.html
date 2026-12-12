@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Editor's – Freelancer Showcase</title>
+<style>
+:root{--bg:#f7f1f0;--panel:#fff;--panel2:#f3e9e7;--tx:#1b1214;--mu:#6b5c5f;--ac:#c62828;--ac2:#ff7043;--bd:#e6d6d3}
+@media (prefers-color-scheme:dark){:root{--bg:#140d0e;--panel:#1d1416;--panel2:#271a1d;--tx:#f6ecec;--mu:#a99a9d;--ac:#e53935;--ac2:#ff8a50;--bd:#33232a}}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;height:100%}
+aside{width:250px;background:var(--panel);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:16px 12px;flex-shrink:0;z-index:30}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:4px 8px 16px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-style:normal}
+nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+nav small{color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:12px 10px 4px}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;color:var(--mu)}
+nav button:hover{background:var(--panel2);color:var(--tx)}
+nav button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+nav .ic{width:20px;text-align:center}
+.me{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:10px;cursor:pointer;width:100%;text-align:left}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0}
+.me b{display:block;line-height:1.2}.me span{font-size:12px;color:var(--mu)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;margin-left:auto}
+main{flex:1;overflow-y:auto;min-width:0}
+.top{display:none;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
+.top button{background:none;border:0;font-size:24px;cursor:pointer}
+.wrap{padding:22px;max-width:1100px;margin:0 auto}
+.hero{border-radius:24px;padding:34px 24px;text-align:center;background:radial-gradient(circle at 30% 0%,#7a1f24,transparent 60%),linear-gradient(160deg,#2a1215,#140d0e);color:#fff}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1}.hero h1 em{font-family:Georgia,serif;color:#ff9a8a}
+.hero p{max-width:520px;margin:12px auto 20px;color:#e8d3d3}
+.btn{border:0;border-radius:12px;padding:12px 22px;cursor:pointer;font-weight:600;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+.btn.g{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.btn.s{padding:7px 12px;font-size:13px}.btn:disabled{opacity:.6}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.stat b{font-size:24px;display:block}.stat span{color:var(--mu);font-size:13px}
+h2{font-size:21px;margin:22px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;align-items:center}
+.chip{border:1px solid var(--bd);background:var(--panel);border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap;color:var(--mu)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.th{aspect-ratio:16/9;position:relative;display:grid;place-items:center;cursor:pointer}
+.th video{width:100%;height:100%;object-fit:cover;background:#000;position:absolute;inset:0}
+.play{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff;font-size:18px;position:relative}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;z-index:1}
+.cb{padding:12px 14px}.cb h3{font-size:15px}
+.meta{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13px;margin-top:6px}
+.meta .sp{margin-left:auto}.meta button{background:none;border:0;cursor:pointer;color:var(--mu)}.meta button.liked{color:var(--ac)}
+.stars{display:inline-flex}.stars button{background:none;border:0;cursor:pointer;font-size:19px;line-height:1;padding:0 1px;color:var(--bd)}
+.stars button.f{color:#ffb300}.stars button:disabled{cursor:default}
+.yt{display:inline-block;margin-top:6px;font-size:13px;color:var(--ac);text-decoration:none;font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:20px}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--bd);border-radius:12px;padding:11px 12px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:36px;height:36px;border-radius:10px;border:2px solid transparent;cursor:pointer}.sw button.on{border-color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ed{display:flex;gap:12px;align-items:center}
+.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:80%;background:var(--panel2)}
+.msg.mine{background:var(--ac);color:#fff;margin-left:auto}.msg small{display:block;opacity:.75;font-size:11px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;display:none;max-width:90%}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;text-decoration:underline}
+.scrim{display:none}
+@media(max-width:860px){
+ aside{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .25s}aside.open{transform:none}
+ .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:25}
+ .top{display:flex}.two{grid-template-columns:1fr}.wrap{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+ <div class="logo"><i>▶</i>Video Editor's</div>
+ <nav id="nav"></nav>
+ <button class="me" onclick="go('profile')"><div class="av" id="meAv">?</div><div><b id="meName">Sign in</b><span id="meRole">Join as an editor</span></div><i class="dot"></i></button>
+</aside>
+<div class="scrim" id="scrim" onclick="tog()"></div>
+<main>
+ <div class="top"><button onclick="tog()" aria-label="Menu">☰</button><b>Video Editor's</b></div>
+ <div class="wrap" id="view"></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// If the frontend is hosted separately (e.g. GitHub Pages), set this to your backend URL, e.g. "https://your-api.onrender.com"
+const API = "";
+const NAV=[["home","⌂","Home"],["explore","◉","Explore Videos"],["post","＋","Post Your Work"],["mine","▣","My Portfolio"],["editors","☺","Find Editors"],["services","✦","Services & Pricing"],["messages","✉","Messages"],["profile","⚙","Profile & Settings"]];
+const CATS=["Wedding","YouTube","Reels","Ads","Music Video","Documentary","Gaming"];
+const GR=["linear-gradient(135deg,#b71c1c,#ff7043)","linear-gradient(135deg,#0d47a1,#26c6da)","linear-gradient(135deg,#4a148c,#ec407a)","linear-gradient(135deg,#1b5e20,#aed581)","linear-gradient(135deg,#263238,#ffb300)","linear-gradient(135deg,#880e4f,#ff8a65)"];
+let TOKEN=localStorage.getItem("ve_token")||"",me=null,works=[],editors=[],msgs=[],stats={editors:0,videos:0,ratings:0};
+let cat="All",sort="new",cur="home",sel=0,authMode="login",toTo="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>(n||"?").split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
+async function api(p,o={}){
+ const h={};if(TOKEN)h.Authorization="Bearer "+TOKEN;
+ let body=o.body;if(body&&!(body instanceof FormData)){h["Content-Type"]="application/json";body=JSON.stringify(body)}
+ const r=await fetch(API+"/api"+p,{method:o.method||"GET",headers:h,body});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Something went wrong");return d}
+function tog(){$("#side").classList.toggle("open");$("#scrim").classList.toggle("open")}
+function drawNav(){
+ $("#nav").innerHTML=NAV.map((n,i)=>(i==0?"<small>Menu</small>":i==4?"<small>Business</small>":i==7?"<small>Account</small>":"")+`<button class="${cur==n[0]?"on":""}" onclick="go('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}</button>`).join("");
+ $("#meAv").textContent=me?ini(me.name):"?";$("#meName").textContent=me?me.name:"Sign in";$("#meRole").textContent=me?me.role:"Join as an editor"}
+async function go(v){cur=v;drawNav();$("#side").classList.remove("open");$("#scrim").classList.remove("open");await load();render();$("main").scrollTo(0,0)}
+async function load(){
+ try{
+  if(cur=="home"){[works,stats]=await Promise.all([api("/works?sort=top"),api("/stats")])}
+  else if(cur=="explore")works=await api(`/works?category=${encodeURIComponent(cat)}&sort=${sort}`);
+  else if(cur=="mine"&&me)works=await api("/works?mine=1");
+  else if(cur=="editors")editors=await api("/editors");
+  else if(cur=="messages"&&me){[msgs,editors]=await Promise.all([api("/messages"),api("/editors")])}
+ }catch(e){toast(e.message)}}
+function stars(w){const val=w.myRating||Math.round(w.rating);
+ return `<div class="meta" style="margin:4px 0"><span class="stars">${[1,2,3,4,5].map(k=>`<button class="${k<=val?"f":""}" ${w.mine?"disabled":`onclick="rate(${w.id},${k})"`} aria-label="Rate ${k} stars">★</button>`).join("")}</span><span>${w.ratingCount?w.rating.toFixed(1)+" ("+w.ratingCount+")":"No ratings yet"}</span></div>`}
+function card(w){return `<div class="card"><div class="th" style="background:${GR[w.grad%6]}" onclick="playIt(this,${w.id})">${w.video?`<video src="${API+esc(w.video)}" playsinline preload="metadata"></video>`:""}<div class="play">▶</div><span class="tag">${esc(w.category)}</span></div>
+ <div class="cb"><h3>${esc(w.title)}</h3>${stars(w)}${w.youtube?`<a class="yt" href="${esc(w.youtube)}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>`:""}
+ ${w.description?`<p style="color:var(--mu);font-size:13px;margin-top:4px">${esc(w.description)}</p>`:""}
+ <div class="meta"><div class="av" style="width:24px;height:24px;font-size:10px">${ini(w.by)}</div>${esc(w.by)}<span class="sp"></span><button class="${w.liked?"liked":""}" onclick="like(${w.id})">♥ ${w.likes}</button><span>👁 ${w.views}</span></div>
+ ${w.mine?`<div class="meta"><button onclick="del(${w.id})">🗑 Delete</button></div>`:""}</div></div>`}
+function grid(l){return l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty">No videos here yet.</div>`}
+function playIt(el,id){
+ const v=el.querySelector("video");
+ if(!v){const w=works.find(x=>x.id==id);if(w&&w.youtube)window.open(w.youtube,"_blank","noopener");return}
+ const p=el.querySelector(".play");
+ if(v.paused){v.controls=true;v.play();p.style.display="none";fetch(API+"/api/works/"+id+"/view",{method:"POST"}).catch(()=>{})}else{v.pause();p.style.display="grid"}}
+function upd(w){const i=works.findIndex(x=>x.id==w.id);if(i>-1)works[i]=w;render()}
+async function like(id){if(!me)return needAuth();try{upd(await api(`/works/${id}/like`,{method:"POST"}))}catch(e){toast(e.message)}}
+async function rate(id,k){if(!me)return needAuth();try{upd(await api(`/works/${id}/rate`,{method:"POST",body:{stars:k}}))}catch(e){toast(e.message)}}
+async function del(id){if(!confirm("Delete this video?"))return;try{await api("/works/"+id,{method:"DELETE"});works=works.filter(w=>w.id!=id);render()}catch(e){toast(e.message)}}
+function needAuth(){toast("Please sign in first");go("profile")}
+function authView(){const reg=authMode=="register";
+ return `<h2 style="margin-top:0">${reg?"Create your editor account":"Welcome back"}</h2><div class="panel" style="max-width:420px">
+ ${reg?`<label>Name</label><input id="an" placeholder="Your name">`:""}<label>Email</label><input id="ae" type="email" placeholder="you@example.com"><label>Password</label><input id="ap" type="password" placeholder="At least 6 characters">
+ <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn" onclick="doAuth()">${reg?"Sign up":"Sign in"}</button></div>
+ <p style="margin-top:12px;color:var(--mu)">${reg?"Already have an account?":"New here?"} <button class="link" onclick="authMode='${reg?"login":"register"}';render()">${reg?"Sign in":"Create an account"}</button></p></div>`}
+async function doAuth(){
+ const reg=authMode=="register";
+ try{const d=await api("/auth/"+authMode,{method:"POST",body:{email:$("#ae").value,password:$("#ap").value,name:reg?$("#an").value:undefined}});
+  TOKEN=d.token;localStorage.setItem("ve_token",TOKEN);me=d.user;drawNav();toast("Signed in");go("explore")}catch(e){toast(e.message)}}
+function logout(){TOKEN="";localStorage.removeItem("ve_token");me=null;drawNav();go("home")}
+const V={
+home(){return `<div class="hero"><span class="pill">Powered by creators</span><h1>Hire top editors. <em>Show your best cuts.</em></h1><p>A home for freelance video editors to post their work, get rated and land real projects.</p><div class="row"><button class="btn" onclick="go('post')">Post your work</button><button class="btn g" onclick="go('explore')">Explore videos</button></div></div>
+ <div class="stats"><div class="stat"><b>${stats.editors}</b><span>Editors</span></div><div class="stat"><b>${stats.videos}</b><span>Videos posted</span></div><div class="stat"><b>${stats.ratings}</b><span>Ratings given</span></div><div class="stat"><b>0%</b><span>Commission</span></div></div>
+ <h2>Top rated</h2>${grid(works.slice(0,4))}`},
+explore(){return `<h2 style="margin-top:0">Explore Videos</h2><div class="chips">${["All",...CATS].map(c=>`<button class="chip ${cat==c?"on":""}" onclick="cat='${c}';go('explore')">${c}</button>`).join("")}<select style="width:auto;margin-left:auto" onchange="sort=this.value;go('explore')"><option value="new" ${sort=="new"?"selected":""}>Newest</option><option value="top" ${sort=="top"?"selected":""}>Top rated</option></select></div>${grid(works)}`},
+post(){if(!me)return authView();return `<h2 style="margin-top:0">Post Your Work</h2><div class="panel"><div class="two"><div><label>Video title</label><input id="pt" maxlength="100" placeholder="e.g. Cinematic Travel Reel"></div><div><label>Category</label><select id="pc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+ <label>YouTube link (optional)</label><input id="py" placeholder="https://youtube.com/watch?v=...">
+ <label>Or upload a video file (optional)</label><input type="file" id="pf" accept="video/*">
+ <label>Cover colour</label><div class="sw">${GR.map((g,i)=>`<button style="background:${g}" class="${sel==i?"on":""}" onclick="sel=${i};render()"></button>`).join("")}</div>
+ <label>Description</label><textarea id="pd" rows="3" maxlength="500" placeholder="Tools used, client, what you did…"></textarea>
+ <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="pb" onclick="publish()">Publish work</button></div></div>`},
+mine(){if(!me)return authView();return `<h2 style="margin-top:0">My Portfolio</h2>${works.length?grid(works):`<div class="empty">You haven’t posted anything yet.<br><br><button class="btn" onclick="go('post')">Post your first video</button></div>`}`},
+editors(){return `<h2 style="margin-top:0">Find Editors</h2>${editors.length?`<div class="grid">${editors.map(e=>`<div class="panel"><div class="ed"><div class="av" style="width:52px;height:52px">${ini(e.name)}</div><div><b>${esc(e.name)}</b><div style="color:var(--mu);font-size:13px">${esc(e.role)}</div></div></div>
+ <p style="color:var(--mu);font-size:13px;margin:10px 0">${e.rating?"★ "+e.rating.toFixed(1):"No ratings yet"} · ${e.works} videos · ₹${e.rate}/video</p>${e.skills?`<p style="font-size:13px;margin-bottom:10px">${esc(e.skills)}</p>`:""}<button class="btn s" onclick="hire(${e.id})">Message</button></div>`).join("")}</div>`:`<div class="empty">No editors yet. Be the first to join!</div>`}`},
+services(){return `<h2 style="margin-top:0">Services & Pricing</h2><div class="grid">${[["Reel / Short","₹500","Up to 60 sec, captions, music sync"],["YouTube Edit","₹2,000","Up to 10 min, cuts, colour, sound"],["Wedding Film","₹15,000","Highlights + full cinematic edit"]].map(s=>`<div class="panel"><h3>${s[0]}</h3><b style="font-size:26px;display:block;margin:6px 0">${s[1]}</b><p style="color:var(--mu);font-size:13px">${s[2]}</p></div>`).join("")}</div>`},
+messages(){if(!me)return authView();return `<h2 style="margin-top:0">Messages</h2><div class="panel"><div style="display:flex;flex-direction:column-reverse">${msgs.length?msgs.map(m=>`<div class="msg ${m.from_id==me.id?"mine":""}"><small>${m.from_id==me.id?"You → "+esc(m.to_name):esc(m.from_name)}</small>${esc(m.body)}</div>`).join(""):`<div class="empty">No messages yet.</div>`}</div>
+ <label>Send to</label><select id="mt">${editors.filter(e=>e.id!=me.id).map(e=>`<option value="${e.id}" ${e.id==toTo?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+ <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="mi" placeholder="Type a message…"><button class="btn" onclick="send()">Send</button></div></div>`},
+profile(){if(!me)return authView();return `<h2 style="margin-top:0">Profile & Settings</h2><div class="panel"><div class="ed"><div class="av" style="width:64px;height:64px;font-size:22px">${ini(me.name)}</div><div><b>${esc(me.name)}</b><div style="color:var(--mu)">${esc(me.email)}</div></div></div>
+ <div class="two"><div><label>Name</label><input id="n" value="${esc(me.name)}"></div><div><label>Title</label><input id="r" value="${esc(me.role)}"></div></div>
+ <label>About</label><textarea id="b" rows="3">${esc(me.bio)}</textarea><div class="two"><div><label>Skills</label><input id="s" value="${esc(me.skills)}"></div><div><label>Rate per video (₹)</label><input id="rt" type="number" value="${esc(me.rate)}"></div></div>
+ <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn" onclick="saveP()">Save profile</button><button class="btn" style="background:var(--panel2);color:var(--tx)" onclick="logout()">Log out</button></div></div>`}};
+async function publish(){
+ const t=$("#pt").value.trim();if(!t){$("#pt").focus();return}
+ const fd=new FormData();fd.append("title",t);fd.append("category",$("#pc").value);fd.append("youtube",$("#py").value.trim());fd.append("description",$("#pd").value);fd.append("grad",sel);
+ const f=$("#pf").files[0];if(f)fd.append("video",f);
+ const b=$("#pb");b.disabled=true;b.textContent="Uploading…";
+ try{await api("/works",{method:"POST",body:fd});toast("Published!");go("mine")}catch(e){toast(e.message);b.disabled=false;b.textContent="Publish work"}}
+async function saveP(){try{me=await api("/me",{method:"PUT",body:{name:$("#n").value,role:$("#r").value,bio:$("#b").value,skills:$("#s").value,rate:$("#rt").value}});drawNav();render();toast("Profile saved")}catch(e){toast(e.message)}}
+function hire(id){toTo=id;if(!me)return needAuth();go("messages")}
+async function send(){const body=$("#mi").value.trim();if(!body)return;try{await api("/messages",{method:"POST",body:{to:$("#mt").value,body}});go("messages")}catch(e){toast(e.message)}}
+function render(){$("#view").innerHTML=V[cur]()}
+(async()=>{if(TOKEN){try{me=await api("/me")}catch(e){TOKEN="";localStorage.removeItem("ve_token")}}drawNav();go("home")})();
+</script>
+</body>
+</html>
